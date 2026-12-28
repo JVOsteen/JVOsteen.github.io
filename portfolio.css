@@ -125,7 +125,10 @@ img { display: block; max-width: 100%; }
 .header-inner nav a:hover,
 .footer-line a:hover { color: var(--lime); }
 
-.header-contact { justify-self: end; }
+.header-contact {
+  justify-self: end;
+  white-space: nowrap;
+}
 
 .button {
   display: inline-flex;
@@ -207,6 +210,16 @@ img { display: block; max-width: 100%; }
 .projects .eyebrow,
 .contact .eyebrow { color: var(--lime); }
 
+.hero .eyebrow {
+  flex-wrap: wrap;
+  row-gap: 0.3rem;
+}
+
+.hero .eyebrow span {
+  border-left: 1px solid #8fa392;
+  padding-left: 0.65rem;
+}
+
 .hero h1 {
   font-size: clamp(4.25rem, 8.5vw, 8.375rem);
   letter-spacing: -0.066em;
@@ -283,31 +296,18 @@ h2 {
   margin-bottom: 2.5rem;
 }
 
-.section-intro > p {
-  max-width: 36rem;
-  color: var(--muted);
-  font-size: 1.125rem;
-}
-
 .current-role {
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: 0.525rem;
-  background: #fffef8;
+  padding-left: 1.25rem;
+  border-left: 3px solid #71944f;
+  color: var(--muted);
 }
 
-.role-header {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 0.75rem 2rem;
-  padding: clamp(1.2rem, 3.1vw, 2.25rem);
-  border-bottom: 1px solid var(--rule);
-  background: var(--sage);
+.current-role p:first-child {
+  color: var(--ink);
+  font: 600 clamp(1.2rem, 1.75vw, 1.55rem) / 1.25 var(--display);
 }
 
-.role-header h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
-.role-header h3 + p { margin-top: 0.3rem; }
+.current-role p + p { margin-top: 0.25rem; }
 
 .period {
   color: var(--muted);
@@ -315,18 +315,22 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
-.role-header .period { white-space: nowrap; }
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--rule);
+  border-radius: 0.525rem;
+  background: #fffef8;
+}
 
-.role-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.role-grid article { padding: clamp(1.2rem, 2.5vw, 2.25rem); }
+.role-grid article + article { border-left: 1px solid var(--rule); }
 
-.role-grid > div { padding: clamp(1.2rem, 3.1vw, 2.25rem); }
-.role-grid > div + div { border-left: 1px solid var(--rule); }
-
-.role-grid h4,
+.role-grid h3,
 .timeline-row h4,
 .degree h4 { font-size: 1.25rem; }
 
-.role-grid h4::before {
+.role-grid h3::before {
   content: "";
   display: block;
   width: 1.5rem;
@@ -340,15 +344,27 @@ h2 {
   color: var(--muted);
 }
 
-.mentorship {
-  margin-top: 1.25rem;
-  color: var(--muted);
+.leadership {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.5rem clamp(2rem, 6vw, 5rem);
+  margin-block: clamp(3rem, 5vw, 5rem);
+  align-items: baseline;
 }
 
-.mentorship strong {
-  margin-right: 0.5rem;
-  color: var(--ink);
+.leadership h3 {
+  font-size: clamp(2rem, 3.7vw, 3.5rem);
+  letter-spacing: -0.045em;
 }
+
+.leadership dl > div + div {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.leadership dt { font: 600 1.25rem / 1.3 var(--display); }
+.leadership dd { margin-top: 0.35rem; color: var(--muted); }
 
 .previous-title {
   margin-block: 2.5rem 0.85rem;
@@ -370,143 +386,6 @@ h2 {
 .company { color: var(--muted); }
 
 .company { margin-top: 0.25rem; }
-
-.integrity-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2rem clamp(2rem, 6vw, 6rem);
-  align-items: center;
-}
-
-
-.case-copy p:not(.eyebrow) {
-  margin-top: 1rem;
-  max-width: 46ch;
-  color: var(--muted);
-  font-size: 1.125rem;
-}
-
-.review-panel {
-  padding: clamp(1.2rem, 3vw, 2.25rem);
-  border-radius: 0.6rem;
-  background: var(--forest);
-  color: var(--paper);
-  font-variant-numeric: tabular-nums;
-}
-
-.review-controls fieldset {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.review-controls legend,
-.queue h3 {
-  padding: 0;
-  font: 600 1rem / 1.4 var(--body);
-}
-
-.cutoffs,
-.results {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-
-.cutoffs { margin: 0.75rem 0 1.5rem; }
-
-.cutoffs label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  min-height: 3rem;
-  border: 1px solid #839784;
-  border-radius: 0.35rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.cutoffs label:hover { background: var(--leaf); }
-.cutoffs label:has(:checked) { color: var(--deep); background: var(--lime); }
-.cutoffs label:has(:focus-visible) { outline: 2px solid var(--paper); outline-offset: 3px; }
-.cutoffs input { margin: 0; accent-color: var(--deep); }
-
-.queue {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem;
-}
-
-.queue-track {
-  margin-block: 0.5rem 0.3rem;
-  height: 0.625rem;
-  background-color: #46594a;
-  border-radius: 0.5rem;
-}
-
-.queue-track span {
-  display: block;
-  height: 100%;
-  background-color: var(--lime);
-  border-radius: inherit;
-}
-
-.over-capacity .queue-track span { background-color: #ffb28e; }
-.over-capacity #capacity { color: #ffb28e; }
-
-#capacity, .results dt, .review-panel caption {
-  color: var(--pale);
-  font-size: 0.9rem;
-}
-
-.results {
-  margin-block: 1.25rem 0.8rem;
-  border-top: 1px solid #516554;
-  padding-top: 1rem;
-}
-
-.results > div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: start;
-  line-height: 1.3;
-}
-
-.results dd {
-  margin-bottom: 0.35rem;
-  font: 600 clamp(1.8rem, 3vw, 2.5rem) / 1.1 var(--display);
-}
-
-#performance { color: var(--lime); }
-
-.review-panel details {
-  margin-top: 0.9rem;
-  border-top: 1px solid #516554;
-}
-
-.review-panel summary { padding-top: 0.8rem; cursor: pointer; }
-.review-panel table { width: 100%; border-collapse: collapse; text-align: right; }
-.review-panel caption { text-align: left; margin-block: 0.75rem; }
-.review-panel th:first-child { text-align: left; }
-.review-panel th, .review-panel td { padding: 0.4rem 0.2rem; border-top: 1px solid #516554; }
-.review-panel thead { font-size: 0.85rem; line-height: 1.25; }
-
-.case-decision {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 1fr 3fr;
-  gap: 0.8rem 2rem;
-  align-items: baseline;
-  border-top: 1px solid var(--rule);
-  padding-top: 1.5rem;
-}
-
-.case-decision h3 { font-size: 1.45rem; }
-.case-decision p { max-width: 85ch; color: var(--muted); }
 
 .projects {
   color: var(--paper);
@@ -655,16 +534,36 @@ h2 {
 
 @media (max-width: 59rem) {
   .container { width: min(100% - 3.5rem, 75rem); }
+  .header-contact { padding-inline: 0.75rem; }
   .hero h1 { font-size: clamp(4rem, 9.2vw, 6rem); }
   .section-intro { grid-template-columns: 1fr; }
   .timeline-row { grid-template-columns: 8.5rem minmax(0, 1fr); }
   .timeline-row > p:last-child { grid-column: 2; }
   .contact-grid .actions { justify-self: start; }
+
+  .hero .eyebrow {
+    display: block;
+    line-height: 1.5;
+  }
+
+  .hero .eyebrow span {
+    display: block;
+    padding-left: 0;
+    color: var(--pale);
+    border-left: 0;
+    font-size: 0.8rem;
+  }
+
+  .role-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .role-grid article + article {
+    border-top: 1px solid var(--rule);
+    border-left: 0;
+  }
 }
 
 @media (max-width: 48rem) {
-  .about-grid, .integrity-grid, .case-decision { grid-template-columns: minmax(0, 1fr); }
-  .case-copy p:not(.eyebrow) { max-width: none; }
+  .about-grid, .leadership { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 43rem) {
@@ -694,10 +593,8 @@ h2 {
   .hero h1 { font-size: clamp(3.65rem, 13vw, 6.25rem); }
   .hero-intro { margin-top: 1.4rem; }
   .hero-copy .actions .button { flex: 1 0 auto; padding-inline: 0.8rem; }
-  .mentorship strong { display: block; }
-  .review-panel table { table-layout: fixed; }
-  .review-panel thead { font-size: 0.8rem; }
-  .review-panel th:first-child { width: 19%; }
+  .header-inner nav a { font-size: clamp(0.77rem, 3.95vw, 0.9375rem); }
+
   .portrait {
     width: min(100% - 1.4rem, 23rem);
     margin-right: 0;
@@ -706,14 +603,6 @@ h2 {
   }
 
   .portrait::before { inset: -0.7rem -0.8rem 1.9rem 0.6rem; }
-  .role-grid { grid-template-columns: minmax(0, 1fr); }
-
-  .role-grid > div + div {
-    border-top: 1px solid var(--rule);
-    border-left: 0;
-  }
-
-  .role-header { flex-direction: column; }
   .timeline-row { grid-template-columns: minmax(0, 1fr); }
   .timeline-row > p:last-child { grid-column: auto; }
 }
